@@ -1,0 +1,207 @@
+/* Umum */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fceabb, #f8b500);
+  overflow-x: hidden;
+  color: #333;
+  position: relative;
+}
+
+/* Efek Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Container Utama */
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 100px auto;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Teks Ucapan */
+.greeting-text {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  animation: fadeIn 2s ease-out;
+}
+
+/* Slideshow */
+.slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: auto; /* Biarkan tingginya mengikuti gambar */
+  margin: 0 auto 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ganti dari position: absolute ke relative */
+.slide {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain;
+  background-color: white;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.hidden {
+  display: none;
+}
+
+
+.slide.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tombol Next */
+.next-button {
+  display: inline-block;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  background-color: #ff5e57;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+  animation: fadeInUp 2s ease-out 1s forwards;
+  opacity: 0;
+}
+
+.next-button:hover {
+  background-color: #e14e48;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .greeting-text {
+    font-size: 1.5rem;
+  }
+
+  .slideshow {
+    height: 250px;
+  }
+}
+
+/* Efek teks muncul satu-satu */
+.typed-text p {
+  font-size: 1.3rem;
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeLine 1s forwards;
+}
+
+.fade-line {
+  animation: fadeLine 1s ease forwards;
+}
+
+@keyframes fadeLine {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lyrics-container {
+  margin-top: 40px;
+  text-align: center;
+  min-height: 150px;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.lyric-line {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  font-weight: bold;
+}
+
+.lyric-line.active {
+  opacity: 1;
+  color: #ff5e57;
+}
+
+.lyrics-container {
+  background-color: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 600px;
+  margin: 40px auto;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  min-height: 150px;
+  text-align: center;
+  overflow-y: auto; /* supaya bisa scroll kalau teks panjang */
+  max-height: 300px;
+}
+
+.lyric-line {
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: black; /* warna hitam */
+  margin: 10px 0;
+}
+
+.lyric-line.show {
+  opacity: 1;
+}
+
+
+.lyrics-section {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  margin-top: 30px;
+}
+
+.lyrics-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5; /* transparansi gambar */
+  z-index: 1;
+  border-radius: 20px;
+}

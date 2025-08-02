@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HBD Neng Esi🎁</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- Tombol Play Musik -->
+    <button id="playMusicBtn" class="next-button">Pencet tombol ini dl 🎵</button>
+    <audio id="bgMusic" src="music/nadin.mp3" preload="auto"></audio>
+
+    <!-- Efek Teks Muncul -->
+    <div id="typedText" class="typed-text"></div>
+
+    <!-- Tombol Next -->
+    <a href="page3.html" id="nextBtn" class="next-button hidden">Lanjut ➜</a>
+  </div>
+
+  <!-- Script -->
+  <script src="js/music.js"></script>
+  <script src="jis/sprinkler.js"></script>
+  <script>
+    const textLines = [
+      "I'm just a boring person, thank u for talking to me everyday",
+      "aku bkn tmn lama mu, bkn jga tmn masa kecil mu",
+      "kita cm ga sengaja ketemu terus akrab",
+      "tapi bekawan sm km tuh asik.",
+      "oiya km pernah nanya gmn pandanganku sm km, ni kujawab sekali lg ya, ss biar ga lupa lg",
+      "km tuh orgnya ceria, lemot, ngeselin, care (tp kehalang gengsi aja) ",
+      "makasi karna udh selalu ngingetin aku klo aku salah, aku ngeyel. ya walaupun ngingetinnya dgn cara maki maki, kimak emg.",
+      "kadang aku tuh kek ngerasa km ni adik bagi aku, karna sifatmu yg kekanak kanakan",
+      "km org baik, dan semoga tetap menjadi baik. semoga semesta membalas semua kebaikanmu.",
+      "seneng bisa kenal sm km.",
+      "semoga segala do'a yg km sampaikan bisa menjadi kenyataan.",
+      "nanti klo udh kuliah jaga diri baik baik,",
+      "di jaman pergaulan yg rusak ini, semoga perempuan aneh mcm km ni tetap terjaga yaa, I really hope.",
+      "semoga kita bertemu di bromo xixi",
+      "apalagi ya, bingung euy. wet lemme think",
+      "oiya",
+      "doing ur best to be okay. idk what u're going through, but u will get through it.",
+      "keep going. u're worth it. the world is a kinder place bcs u r in it",
+      "I just wanna tell u. thank u for coming into my life.",
+      "thank u for actually making me smile n laugh.",
+      "thank u for being so understanding",
+      "thank u for caring me",
+      "i appreciate u.",
+      "klo ada apa apa cerita aja, aku siap dengerin yappingan mu",
+      "I'm here, look for me if u need it",
+      "jgn pernah bosen bekawan sm aku, karna yg kek aku gda lg di dunia ini awowkowkowk",
+      "(kakang mode serius)",
+      "btw dengerin lagunya ampe abis!",
+      "cape anjir error mulu, jd km hrs dengerin sampe abis baru lanjut",
+      "sekali lg ku ucapin HAPPY BIRTHDAY AISY" 
+    ];
+
+    const typedText = document.getElementById("typedText");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let line = 0;
+
+    function showNextLine() {
+      if (line < textLines.length) {
+        const p = document.createElement("p");
+        p.textContent = textLines[line];
+        p.classList.add("fade-line");
+        typedText.appendChild(p);
+        line++;
+        setTimeout(showNextLine, 5000);
+      } else {
+        nextBtn.classList.remove("hidden");
+      }
+    }
+
+    // Start animasi teks setelah musik diputar
+    const playBtn = document.getElementById("playMusicBtn");
+    const music = document.getElementById("bgMusic");
+
+    playBtn.addEventListener("click", () => {
+      music.play();
+      playBtn.style.display = "none";
+      showNextLine();
+    });
+  </script>
+</body>
+</html>
